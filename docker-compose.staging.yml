@@ -1,0 +1,44 @@
+name: card_service_stage
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: card_service_stage_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: card_stage_user
+      POSTGRES_PASSWORD: card_stage_password
+      POSTGRES_DB: card_service_stage
+    ports:
+      - "5436:5432"
+    volumes:
+      - card_service_stage_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U card_stage_user -d card_service_stage"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: card-service:staging
+    container_name: card_service_stage_web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      APP_URL: ${STAGING_APP_URL:-http://localhost:3022}
+      NEXTAUTH_URL: ${STAGING_APP_URL:-http://localhost:3022}
+      DATABASE_URL: postgresql://card_stage_user:card_stage_password@db:5432/card_service_stage?schema=public
+    env_file:
+      - ${CARD_SERVICE_STAGE_ENV_FILE:-.env.staging}
+    ports:
+      - "3022:3020"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  card_service_stage_pg:

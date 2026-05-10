@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Card Service app icon</title>
+  <desc id="desc">A dark payment card, budget progress ring, spending bars, and notification badge on a soft mint cream background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf1" />
+      <stop offset="1" stop-color="#e1f4eb" />
+    </linearGradient>
+    <radialGradient id="mintGlow" cx="78%" cy="18%" r="46%">
+      <stop offset="0" stop-color="#2f6f5e" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#2f6f5e" stop-opacity="0" />
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#2f271c" flood-opacity="0.22" />
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)" />
+  <rect width="1024" height="1024" fill="url(#mintGlow)" />
+  <circle cx="855" cy="250" r="183" fill="#2f6f5e" opacity="0.12" />
+  <circle cx="42" cy="811" r="166" fill="#eac46a" opacity="0.18" />
+  <g filter="url(#shadow)">
+    <rect x="176" y="252" width="648" height="452" rx="84" fill="#202426" />
+    <path d="M250 252h116L176 704v-368c0-46 28-84 74-84Z" fill="#ffffff" opacity="0.06" />
+    <rect x="252" y="342" width="124" height="88" rx="22" fill="#eac46a" />
+    <rect x="432" y="354" width="240" height="28" rx="14" fill="#f5eedc" />
+    <rect x="432" y="404" width="160" height="28" rx="14" fill="#93a79f" />
+    <rect x="254" y="514" width="268" height="28" rx="14" fill="#fffaf1" opacity="0.28" />
+    <rect x="254" y="514" width="266" height="28" rx="14" fill="#5ec79d" />
+    <rect x="254" y="572" width="268" height="28" rx="14" fill="#fffaf1" opacity="0.9" />
+    <rect x="254" y="572" width="206" height="28" rx="14" fill="#eac46a" />
+    <rect x="254" y="630" width="268" height="28" rx="14" fill="#fffaf1" opacity="0.9" />
+    <rect x="254" y="630" width="128" height="28" rx="14" fill="#e25563" />
+    <circle cx="640" cy="538" r="112" fill="none" stroke="#f5eedc" stroke-opacity="0.34" stroke-width="34" />
+    <path d="M640 426a112 112 0 1 1-107 79" fill="none" stroke="#5ec79d" stroke-width="34" stroke-linecap="round" />
+    <path d="M533 505a112 112 0 0 1 32-47" fill="none" stroke="#e25563" stroke-width="34" stroke-linecap="round" />
+    <circle cx="640" cy="538" r="58" fill="#fffdf8" />
+    <rect x="600" y="518" width="80" height="40" rx="14" fill="#2f6f5e" />
+    <circle cx="658" cy="538" r="8" fill="#fffdf8" />
+  </g>
+  <circle cx="776" cy="250" r="72" fill="#e25563" />
+  <circle cx="776" cy="250" r="32" fill="#fffaf1" />
+</svg>

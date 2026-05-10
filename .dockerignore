@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.gitignore
+.DS_Store
+*.log
+logs
+backups
+.env
+.env.*
+!.env.example
+!.env.*.example
+android/.gradle
+android/build
+android/app/build
+android/local.properties

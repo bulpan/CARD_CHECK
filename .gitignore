@@ -1,0 +1,15 @@
+node_modules
+.next
+.env
+.env.development
+.env.staging
+.env.production
+.DS_Store
+*.log
+logs
+backups
+prisma/dev.db
+android/.gradle
+android/build
+android/app/build
+android/local.properties

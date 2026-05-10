@@ -1,0 +1,44 @@
+name: card_service
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: card_service_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: card_user
+      POSTGRES_PASSWORD: card_password
+      POSTGRES_DB: card_service
+    ports:
+      - "5434:5432"
+    volumes:
+      - card_service_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U card_user -d card_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: card-service:production
+    container_name: card_service_web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      APP_URL: ${PRODUCTION_APP_URL:-https://card.carrera74.com}
+      NEXTAUTH_URL: ${PRODUCTION_APP_URL:-https://card.carrera74.com}
+      DATABASE_URL: postgresql://card_user:card_password@db:5432/card_service?schema=public
+    env_file:
+      - ${CARD_SERVICE_ENV_FILE:-.env.production}
+    ports:
+      - "3020:3020"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  card_service_pg:

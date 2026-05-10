@@ -1,0 +1,273 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String    @id @default(cuid())
+  name            String?
+  email           String?   @unique
+  image           String?
+  passwordHash    String?
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
+
+  accounts                Account[]
+  sessions                Session[]
+  emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens     PasswordResetToken[]
+
+  ingestTokens           IngestToken[]
+  cards                  Card[]
+  transactions           Transaction[]
+  cardPerformances       CardPerformance[]
+  cardPerformanceEntries CardPerformanceEntry[]
+  cardPeriodSnapshots    CardPeriodSnapshot[]
+  notificationSettings   NotificationSettings?
+  pageViews              PageView[]
+  supportInquiries       SupportInquiry[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  userId    String
+  email     String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([email])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model IngestToken {
+  id         String    @id @default(cuid())
+  userId     String
+  name       String?
+  tokenHash  String    @unique
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model NotificationSettings {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  telegramEnabled Boolean  @default(false)
+  telegramChatId  String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Card {
+  id                        String    @id @default(cuid())
+  userId                    String
+  name                      String
+  monthlyLimit              Int       @default(0)
+  additionalLimit           Int       @default(0)
+  additionalLimitCycleStart DateTime?
+  limitResetDay             Int       @default(1)
+  resetCycle                String    @default("monthly")
+  resetMonth                Int       @default(1)
+  matchKeywords             String?
+  sharedChatIds             String?
+  benefitThreshold          Int       @default(0)
+  isActive                  Boolean   @default(true)
+  createdAt                 DateTime  @default(now())
+  updatedAt                 DateTime  @updatedAt
+
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions    Transaction[]
+  periodSnapshots CardPeriodSnapshot[]
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model Transaction {
+  id              String    @id @default(cuid())
+  userId          String
+  cardId          String?
+  amount          Int
+  memo            String?
+  rawText         String
+  rawHash         String?
+  sourceCardLabel String?
+  smsMatchedKeyword String?
+  approvedAt      DateTime?
+  isCancel        Boolean   @default(false)
+  isExcluded      Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+
+  user                   User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  card                   Card?                  @relation(fields: [cardId], references: [id], onDelete: SetNull)
+  cardPerformanceEntries CardPerformanceEntry[]
+
+  @@index([userId, createdAt])
+  @@index([cardId, createdAt])
+  @@index([userId, rawHash, approvedAt])
+  @@index([userId, smsMatchedKeyword, approvedAt])
+}
+
+model CardPerformance {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  matchKeyword String
+  resetDay     Int      @default(1)
+  targetAmount Int      @default(0)
+  note         String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user    User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entries CardPerformanceEntry[]
+
+  @@unique([userId, matchKeyword])
+  @@index([userId, isActive])
+}
+
+model CardPerformanceEntry {
+  id            String   @id @default(cuid())
+  userId        String
+  performanceId String
+  transactionId String?
+  signedAmount  Int
+  kind          String
+  memo          String?
+  sourceLabel   String?
+  occurredAt    DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  performance CardPerformance @relation(fields: [performanceId], references: [id], onDelete: Cascade)
+  transaction Transaction?    @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@unique([performanceId, transactionId])
+  @@index([userId, occurredAt])
+  @@index([performanceId, occurredAt])
+  @@index([transactionId])
+}
+
+model CardPeriodSnapshot {
+  id               String   @id @default(cuid())
+  userId           String
+  cardId           String?
+  cardName         String
+  cycleStart       DateTime
+  cycleEnd         DateTime
+  baseLimit        Int
+  additionalLimit  Int      @default(0)
+  totalLimit       Int
+  usedAmount       Int
+  transactionCount Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  card Card? @relation(fields: [cardId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, cardId, cycleStart])
+  @@index([userId, cycleStart])
+  @@index([cardId, cycleStart])
+}
+
+model PageView {
+  id        String   @id @default(cuid())
+  userId    String?
+  path      String
+  referrer  String?
+  userAgent String?
+  visitorId String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([path])
+  @@index([userId, createdAt])
+  @@index([visitorId, createdAt])
+}
+
+model SupportInquiry {
+  id         String    @id @default(cuid())
+  userId     String
+  subject    String
+  message    String
+  status     String    @default("OPEN")
+  adminReply String?
+  repliedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}

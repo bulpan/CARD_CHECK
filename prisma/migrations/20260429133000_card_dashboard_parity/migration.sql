@@ -1,0 +1,5 @@
+ALTER TABLE "Card"
+ADD COLUMN "resetCycle" TEXT NOT NULL DEFAULT 'monthly',
+ADD COLUMN "resetMonth" INTEGER NOT NULL DEFAULT 1,
+ADD COLUMN "sharedChatIds" TEXT;
+
