@@ -93,7 +93,7 @@ export default function SupportPanel() {
         <div>
           <div className="integration-eyebrow">문의</div>
           <h2>문의하기</h2>
-          <p>사용 중 궁금한 점이나 오류 상황을 남기면 운영자가 확인하고 이 화면에 답변을 남깁니다.</p>
+          <p>막히는 지점이나 오류 상황을 남기면 운영자가 확인하고, 답변은 이 화면에서 이어서 확인할 수 있습니다.</p>
         </div>
       </div>
 

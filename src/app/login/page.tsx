@@ -38,21 +38,21 @@ export default async function LoginPage({
     <div className="auth-page">
       <section className="auth-copy">
         <div className="landing-eyebrow">이메일 로그인</div>
-        <h1>내 예산 대시보드에 로그인하세요.</h1>
+        <h1>내 생활 예산 대시보드에 로그인하세요.</h1>
         <p>
-          이메일 인증을 완료한 계정만 로그인할 수 있습니다. 로그인 후 내 전송 키와 예산 항목은 계정별로
-          분리되어 관리됩니다.
+          씀씀이는 소비를 기록하는 것보다, 정한 한도 안에서 생활비를 조용히 통제하는 데 초점을 둡니다.
+          로그인 후 내 전송 키와 예산 항목은 계정별로 분리되어 관리됩니다.
         </p>
         <div className="auth-points">
-          <div>이메일 인증 후 가입 완료</div>
-          <div>비밀번호 기반 로그인</div>
-          <div>사용자별 전송 키와 예산 분리</div>
+          <div>예산 항목 · 카드 실적 계정별 분리</div>
+          <div>사용자별 전송 키 자동 분리</div>
+          <div>이메일 · 비밀번호 기반 로그인</div>
         </div>
       </section>
 
       <section className="auth-card">
         <h2>로그인</h2>
-        <p>가입한 이메일과 비밀번호를 입력해 주세요.</p>
+        <p>가입한 이메일과 비밀번호를 입력하면 바로 예산관리 화면으로 이동합니다.</p>
         <LoginForm initialMessage={verifyMessage} />
         <Link className="btn" href="/">
           처음으로

@@ -18,23 +18,23 @@ export default async function HomePage() {
         <div className="landing-hero-shade" />
         <div className="landing-hero-inner">
           <div className="landing-hero-copy">
-            <div className="landing-eyebrow">항목별 소비예산 자동 정리</div>
+            <div className="landing-eyebrow">생활 예산 컨트롤러</div>
             <div className="landing-title-row">
               <h1 className="landing-title">
-                식비·쇼핑 예산,
+                정한 예산 안에서,
                 <br />
-                남은 만큼 보여줘요.
+                생활비를 차분하게 지켜요.
               </h1>
               <span className="landing-platform-note">아이폰만 가능 · 안드로이드 준비중</span>
             </div>
             <p className="landing-subtitle">
-              식비, 의류·잡화, 생활비처럼 내가 정한 한도에 카드 승인 문자를 자동 반영합니다.
-              남은 예산과 실시간 알림만 확인하면 돼요.
+              씀씀이는 가계부를 예쁘게 꾸미는 서비스보다, 내가 정한 한도를 넘기지 않게 돕는 생활 예산 도구에
+              가깝습니다. 카드 승인 문자가 들어오면 항목별 사용액과 남은 예산을 바로 계산합니다.
             </p>
             <div className="landing-hero-points" aria-label="씀씀이 핵심 기능">
-              <span>내가 정한 항목별 한도</span>
-              <span>승인 문자 자동 반영</span>
-              <span>iOS 텔레그램 · Android 앱 준비중</span>
+              <span>항목별 한도 직접 설정</span>
+              <span>승인 즉시 잔여 예산 반영</span>
+              <span>카드 실적은 따로 추적</span>
             </div>
             <div className="landing-actions landing-actions-desktop">
               <Link className="btn landing-primary" href={ctaHref}>
@@ -58,24 +58,24 @@ export default async function HomePage() {
                 />
               </div>
               <div className="landing-alert-chip">
-                <span>실시간 알림</span>
-                <strong>식비 12,000원 차감</strong>
+                <span>실시간 반영</span>
+                <strong>생활비 12,000원 반영 완료</strong>
               </div>
               <div className="landing-visual-summary">
                 <div>
                   <span>연결 방식</span>
-                  <strong>AutoSmsAlim 단축어 · Android 앱 준비중</strong>
+                  <strong>AutoSmsAlim 단축어 · 안드로이드 준비중</strong>
                 </div>
                 <div>
-                  <span>보안</span>
-                  <strong>사용자별 전송 키</strong>
+                  <span>사용 목적</span>
+                  <strong>예산 통제 · 실적 보조 추적</strong>
                 </div>
               </div>
               <div className="landing-real-shot" aria-label="실제 모바일 화면 예시">
                 <div className="landing-real-shot-copy">
                   <span>실제 화면 예시</span>
-                  <strong>모바일에서는 이렇게 보여요</strong>
-                  <p>예산관리 탭에서 항목별 잔여 금액과 진행률을 한눈에 확인할 수 있습니다.</p>
+                  <strong>모바일에서 가장 편하게 보이도록 정리했습니다</strong>
+                  <p>예산관리 탭에서 항목별 잔여 금액, 사용률, 카드 실적을 한눈에 확인할 수 있습니다.</p>
                 </div>
                 <div className="landing-real-shot-device">
                   <Image
@@ -101,7 +101,7 @@ export default async function HomePage() {
               </div>
               <div>
                 <span>생활비</span>
-                <strong>사용 62%</strong>
+                <strong>사용 62% · 안정적</strong>
               </div>
             </div>
             <div className="landing-cost-note">
@@ -131,7 +131,7 @@ export default async function HomePage() {
           <div className="landing-card">
             <span className="landing-card-icon">03</span>
             <h3>승인 직후 잔여 예산을 알고 싶다면</h3>
-            <p>iPhone은 텔레그램 알림으로 먼저 쓸 수 있고, Android 앱 알림은 오픈 준비중입니다.</p>
+            <p>웹에서 바로 확인하고, 필요하면 텔레그램 알림으로도 받아볼 수 있습니다.</p>
           </div>
         </div>
       </section>
@@ -154,8 +154,8 @@ export default async function HomePage() {
           </div>
           <div className="flow-step">
             <div className="flow-number">3</div>
-            <h3>잔여 예산과 알림 확인</h3>
-            <p>항목별 누적/잔여 금액을 웹에서 보고, 필요하면 텔레그램 알림을 받습니다.</p>
+            <h3>잔여 예산과 실적 확인</h3>
+            <p>항목별 누적/잔여 금액을 웹에서 보고, 필요하면 텔레그램 알림과 카드 실적을 함께 확인합니다.</p>
           </div>
         </div>
       </section>

@@ -137,6 +137,14 @@ function formatDateOnly(value: string): string {
   });
 }
 
+function formatTransactionGroupLabel(value: string): string {
+  return new Date(value).toLocaleDateString("ko-KR", {
+    month: "long",
+    day: "numeric",
+    weekday: "short"
+  });
+}
+
 function formatPeriodRange(start: string, end: string): string {
   const endDisplay = new Date(new Date(end).getTime() - 24 * 60 * 60 * 1000);
   return `${formatDateOnly(start)} - ${formatDateOnly(endDisplay.toISOString())}`;
@@ -504,10 +512,6 @@ export default function CardPanel() {
     setPerformanceModalOpen(true);
   }
 
-  function openPerformanceModalForCard(card: Card) {
-    openPerformanceModal(`${card.name} 카드별 실적 설정`, splitKeywords(card.matchKeywords));
-  }
-
   function openPerformanceModalFromCurrentForm() {
     openPerformanceModal(
       editingCard ? `${editingCard.name} 카드별 실적 설정` : "카드별 실적 설정",
@@ -719,6 +723,17 @@ export default function CardPanel() {
     : [];
   const selectedTransactions = transactions.filter((tx) => selectedTransactionIds.includes(tx.id));
   const selectedNetAmount = selectedTransactions.reduce((sum, tx) => sum + (tx.isCancel ? -tx.amount : tx.amount), 0);
+  const transactionGroups = transactions.reduce<Array<{ label: string; items: Transaction[] }>>((groups, transaction) => {
+    const sourceDate = transaction.approvedAt ?? transaction.createdAt;
+    const label = formatTransactionGroupLabel(sourceDate);
+    const lastGroup = groups[groups.length - 1];
+    if (!lastGroup || lastGroup.label !== label) {
+      groups.push({ label, items: [transaction] });
+      return groups;
+    }
+    lastGroup.items.push(transaction);
+    return groups;
+  }, []);
 
   function openMoveModal(transactionId: string) {
     if (!txModalCard || moveTargetOptions.length === 0) return;
@@ -835,13 +850,13 @@ export default function CardPanel() {
               const periodProgressText = `${Math.round(cycleDetails.elapsedPercent)}%`;
               const spendStatus = getSpendStatus(progress, cycleDetails.elapsedPercent);
               const remainingSuffix = isExceeded ? "초과" : "남았음";
-              const usageBarLabel = `사용 ${formatCurrency(monthlyTotal)} / 한도 ${formatCurrency(totalLimit)} · ${progressText} 사용`;
-              const periodBarLabel = `기간 ${cycleDetails.rangeLabel} · ${periodProgressText} 경과(${spendStatus})`;
+              const usageBarLabel = `사용 ${formatCurrency(monthlyTotal)} / 한도 ${formatCurrency(totalLimit)} · ${progressText}`;
+              const periodBarLabel = `${cycleDetails.rangeLabel} · ${periodProgressText} 경과 · ${spendStatus}`;
 
               return (
-                <article className={`glass-card ${card.isActive ? "" : "inactive"}`} key={card.id}>
+                <article className={`glass-card budget-card ${card.isActive ? "" : "inactive"}`} key={card.id}>
                   <div className="card-top">
-                    <div>
+                    <div className="budget-card-headline">
                       <div className="card-title">{card.name}</div>
                       {card.isActive ? null : <div className="card-subline inactive">중지됨</div>}
                     </div>
@@ -860,11 +875,6 @@ export default function CardPanel() {
                       {formatCurrency(remainingLimit)}
                       <span className="limit-value-suffix">{remainingSuffix}</span>
                     </div>
-                    {card.additionalLimit > 0 ? (
-                      <div className="limit-breakdown">
-                        <span>이번 달 추가 {formatCurrency(card.additionalLimit)}</span>
-                      </div>
-                    ) : null}
                   </div>
 
                   <div className="status-stack">
@@ -888,7 +898,7 @@ export default function CardPanel() {
                   <div className="keyword-row">
                     <span>인식 키워드</span>
                     <div className="keyword-content">
-                      <div>
+                      <div className="budget-keyword-list">
                         {keywords.length > 0 ? (
                           keywords.map((keyword) => (
                             <span className="keyword-tag" key={keyword}>
@@ -899,11 +909,6 @@ export default function CardPanel() {
                           <span className="keyword-empty">키워드 없음</span>
                         )}
                       </div>
-                      {keywords.length > 0 ? (
-                        <button className="keyword-manage-btn" type="button" onClick={() => openPerformanceModalForCard(card)}>
-                          카드별 실적 설정
-                        </button>
-                      ) : null}
                     </div>
                   </div>
                 </article>
@@ -912,7 +917,7 @@ export default function CardPanel() {
           )}
         </div>
 
-        <div className="add-card-slot">
+        <div className="add-card-slot budget-toolbar">
           <button className="secondary-btn" type="button" onClick={openRecoverModal}>
             누락 문자 반영
           </button>
@@ -930,7 +935,7 @@ export default function CardPanel() {
 
           {performances.filter((performance) => performance.isActive).length === 0 ? (
             <div className="performance-empty">
-              SMS 매칭 키워드 옆의 <strong>카드별 실적 설정</strong>을 눌러 카드 혜택 실적을 연결해 보세요.
+              설정 탭에서 카드 실적을 추가하면 카드 혜택 실적을 연결해 볼 수 있어요.
             </div>
           ) : (
             <div className="performance-grid">
@@ -943,6 +948,7 @@ export default function CardPanel() {
                   const remainingAmount = performance.summary?.remainingAmount ?? Math.max(targetAmount - currentAmount, 0);
                   const achieved = targetAmount > 0 && currentAmount >= targetAmount;
                   const shouldShowKeyword = performance.name.trim() !== performance.matchKeyword.trim();
+                  const remainsLabel = achieved ? "실적 달성" : `${formatCurrency(remainingAmount)} 부족`;
 
                   return (
                     <article className="performance-card" key={performance.id}>
@@ -955,8 +961,9 @@ export default function CardPanel() {
                           설정
                         </button>
                       </div>
-                      <div className="performance-main-value">
-                        {achieved ? "실적 달성" : `${formatCurrency(remainingAmount)} 남음`}
+                      <div className="performance-meta-line">
+                        <span className="performance-remains">{remainsLabel}</span>
+                        <span className="performance-progress">{targetAmount > 0 ? `${Math.round(progress)}% 달성` : "목표 없음"}</span>
                       </div>
                       <div className="performance-bar" aria-label={`${Math.round(progress)}% 달성`}>
                         <div className={`performance-bar-fill ${achieved ? "achieved" : ""}`} style={{ width: `${progress}%` }} />
@@ -1333,10 +1340,8 @@ export default function CardPanel() {
 
           {txError ? <div className="dashboard-message error">{txError}</div> : null}
           <div className="tx-selection-bar">
-            <span>선택 {selectedTransactionIds.length}건 · 합계 {formatCurrency(selectedNetAmount)}</span>
-            <button className="tx-move-btn" type="button" onClick={openBulkMoveModal} disabled={selectedTransactionIds.length === 0 || moveTargetOptions.length === 0}>
-              선택 이동
-            </button>
+            <span>선택한 결제 {selectedTransactionIds.length}건</span>
+            <strong>{formatCurrency(selectedNetAmount)}</strong>
           </div>
 
           <div className="tx-list">
@@ -1345,50 +1350,67 @@ export default function CardPanel() {
             ) : transactions.length === 0 ? (
               <div className="empty-state">결제 내역이 없습니다.</div>
             ) : (
-              transactions.map((tx) => (
-                <div className={`tx-item ${tx.isExcluded ? "excluded" : ""}`} key={tx.id}>
-                  <div className="tx-header">
-                    <span className="tx-header-left">
-                      <input
-                        type="checkbox"
-                        checked={selectedTransactionIds.includes(tx.id)}
-                        onChange={(event) => toggleTransactionSelection(tx.id, event.target.checked)}
-                        aria-label="결제 선택"
-                      />
-                      {formatDate(tx.approvedAt ?? tx.createdAt)}
-                    </span>
-                    <div className="tx-actions">
-                      <button className="tx-memo-btn" type="button" onClick={() => openMemoModal(tx)}>
-                        메모
-                      </button>
-                      <button className="tx-move-btn" type="button" onClick={() => openMoveModal(tx.id)} disabled={moveTargetOptions.length === 0}>
-                        이동
-                      </button>
-                      <button
-                        className={`tx-toggle-btn ${tx.isExcluded ? "restore" : ""}`}
-                        type="button"
-                        onClick={() => void setExcluded(tx.id, !tx.isExcluded)}
-                      >
-                        {tx.isExcluded ? "포함하기" : "제외하기"}
-                      </button>
+              transactionGroups.map((group) => (
+                <section className="tx-group" key={group.label}>
+                  <div className="tx-group-label">{group.label}</div>
+                  {group.items.map((tx) => (
+                    <div className={`tx-item ${tx.isExcluded ? "excluded" : ""}`} key={tx.id}>
+                      <div className="tx-header">
+                        <span className="tx-header-left">
+                          <input
+                            type="checkbox"
+                            checked={selectedTransactionIds.includes(tx.id)}
+                            onChange={(event) => toggleTransactionSelection(tx.id, event.target.checked)}
+                            aria-label="결제 선택"
+                          />
+                          {formatDate(tx.approvedAt ?? tx.createdAt)}
+                        </span>
+                        <div className="tx-actions">
+                          <button className="tx-memo-btn" type="button" onClick={() => openMemoModal(tx)}>
+                            메모
+                          </button>
+                          <button className="tx-move-btn" type="button" onClick={() => openMoveModal(tx.id)} disabled={moveTargetOptions.length === 0}>
+                            이동
+                          </button>
+                          <button
+                            className={`tx-toggle-btn ${tx.isExcluded ? "restore" : ""}`}
+                            type="button"
+                            onClick={() => void setExcluded(tx.id, !tx.isExcluded)}
+                          >
+                            {tx.isExcluded ? "포함하기" : "제외하기"}
+                          </button>
+                        </div>
+                      </div>
+                      <div className="tx-body">
+                        <div className="tx-raw">
+                          {tx.smsMatchedKeyword ? <span className="tx-keyword">SMS {tx.smsMatchedKeyword}</span> : null}
+                          {tx.isCancel ? <span className="tx-cancel">[취소] </span> : null}
+                          {tx.rawText || "내역 없음"}
+                          {tx.memo ? <div className="tx-memo">메모: {tx.memo}</div> : null}
+                        </div>
+                        <div className={`tx-amount ${tx.isCancel ? "cancel" : ""}`}>
+                          {tx.isCancel ? "+" : ""}
+                          {formatCurrency(tx.amount)}
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div className="tx-body">
-                    <div className="tx-raw">
-                      {tx.smsMatchedKeyword ? <span className="tx-keyword">SMS {tx.smsMatchedKeyword}</span> : null}
-                      {tx.isCancel ? <span className="tx-cancel">[취소] </span> : null}
-                      {tx.rawText || "내역 없음"}
-                      {tx.memo ? <div className="tx-memo">메모: {tx.memo}</div> : null}
-                    </div>
-                    <div className={`tx-amount ${tx.isCancel ? "cancel" : ""}`}>
-                      {tx.isCancel ? "+" : ""}
-                      {formatCurrency(tx.amount)}
-                    </div>
-                  </div>
-                </div>
+                  ))}
+                </section>
               ))
             )}
           </div>
+
+          {selectedTransactionIds.length > 0 ? (
+            <div className="tx-selection-action-bar">
+              <div>
+                <span>선택 {selectedTransactionIds.length}건</span>
+                <strong>{formatCurrency(selectedNetAmount)}</strong>
+              </div>
+              <button className="primary-btn" type="button" onClick={openBulkMoveModal} disabled={moveTargetOptions.length === 0}>
+                선택 이동
+              </button>
+            </div>
+          ) : null}
 
           {periodSnapshots.length > 0 ? (
             <section className="snapshot-section" aria-label="지난 기간 요약">

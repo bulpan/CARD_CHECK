@@ -56,7 +56,8 @@ export default function TelegramPanel() {
           <div className="integration-eyebrow">알림</div>
           <h2>기본 알림 대상</h2>
           <p>
-            켜두면 모든 예산 항목의 결제 알림을 이 Telegram Chat ID로 보냅니다. 웹에서만 확인하려면 꺼두세요.
+            웹에서만 확인해도 충분하다면 꺼두고, 승인 직후 잔여 예산을 바로 받고 싶다면 Telegram Chat ID를
+            연결해 주세요.
           </p>
         </div>
       </div>

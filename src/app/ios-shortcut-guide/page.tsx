@@ -48,6 +48,31 @@ export default function IosShortcutGuidePage() {
         </div>
       </section>
 
+      <section className="shortcut-guide-section shortcut-prepare-section">
+        <div className="shortcut-guide-section-head">
+          <p className="shortcut-guide-kicker">준비물</p>
+          <h2>시작 전에 이것만 확인해 주세요.</h2>
+        </div>
+        <div className="shortcut-prepare-grid">
+          <div className="shortcut-prepare-card">
+            <strong>Safari로 열기</strong>
+            <p>카카오톡 웹뷰(인앱 브라우저)에서는 다운로드가 되지 않으니 Safari에서 열어 진행합니다.</p>
+          </div>
+          <div className="shortcut-prepare-card">
+            <strong>단축어 앱 설치</strong>
+            <p>iPhone 기본 앱인 단축어 앱이 있어야 합니다. 삭제했다면 App Store에서 다시 설치해 주세요.</p>
+          </div>
+          <div className="shortcut-prepare-card">
+            <strong>카드 승인 문자 예시</strong>
+            <p>자동화의 포함 문구는 실제 승인 문자에 반복해서 들어가는 카드명 또는 끝번호 기준으로 잡는 것이 가장 안전합니다.</p>
+          </div>
+          <div className="shortcut-prepare-card">
+            <strong>첫 승인 1회 허용</strong>
+            <p>처음 자동화가 실행되면 전송 허용 확인이 뜹니다. 이 1회 허용을 해야 이후부터 자동 반영됩니다.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="shortcut-guide-section">
         <div className="shortcut-guide-section-head">
           <p className="shortcut-guide-kicker">전체 순서</p>

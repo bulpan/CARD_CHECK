@@ -177,7 +177,7 @@ export function SignupForm() {
           required
         />
         <span>
-          카드번호 없이 금액·시간·항목만 안전하게 저장해요.{" "}
+          카드번호 전체나 가맹점 원문 대신, 예산 반영에 필요한 최소 정보만 저장해요.{" "}
           <Link href="/privacy">개인정보처리방침</Link>에 동의합니다.
         </span>
       </label>

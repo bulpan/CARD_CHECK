@@ -200,7 +200,7 @@ export default function IntegrationPanel() {
         <div>
           <div className="integration-eyebrow">기기 연결</div>
           <h2 id="integration-title">카드 승인 문자 자동 수집</h2>
-          <p>OS에 맞게 연결하면 내 계정 전용 전송 키가 생성됩니다.</p>
+          <p>OS에 맞게 한 번만 연결하면 승인 문자가 내 예산 항목과 카드 실적에 자동 반영됩니다.</p>
         </div>
       </div>
 

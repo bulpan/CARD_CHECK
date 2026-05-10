@@ -24,21 +24,21 @@ export default async function SignupPage() {
     <div className="auth-page">
       <section className="auth-copy">
         <div className="landing-eyebrow">이메일 가입</div>
-        <h1>이메일과 비밀번호만 입력하면 바로 시작합니다.</h1>
+        <h1>생활 예산을 지키는 계정을 만들어볼까요?</h1>
         <p>
-          테스트 기간에는 이메일 인증을 잠시 건너뛰고, 가입이 완료되면 바로 내 예산 대시보드로 이동합니다.
-          메일 인증은 운영 전 다시 연결할 예정입니다.
+          항목별 예산, 카드 실적, 승인 문자 자동 반영을 내 계정 기준으로 분리해 관리합니다. 현재는 테스트
+          기간이라 이메일 인증을 잠시 건너뛰고 바로 시작할 수 있습니다.
         </p>
         <div className="auth-points">
-          <div>SNS 계정 연동 없음</div>
-          <div>테스트 기간 인증 생략</div>
           <div>개인별 전송 키 자동 분리</div>
+          <div>문자 원문 대신 최소 정보 저장</div>
+          <div>테스트 기간 이메일 인증 생략</div>
         </div>
       </section>
 
       <section className="auth-card">
         <h2>가입하기</h2>
-        <p>비밀번호는 8자 이상, 영문/숫자/특수문자 중 2종 이상을 권장합니다.</p>
+        <p>비밀번호는 8자 이상, 영문·숫자·특수문자 중 2종 이상 조합을 권장합니다.</p>
         <SignupForm />
         <Link className="btn" href="/">
           처음으로
