@@ -7122,6 +7122,10 @@ body:has(.landing) .mobile-public-nav-layer a.primary::after {
     align-content: start;
   }
 
+  .auth-card {
+    order: -1;
+  }
+
   .auth-copy {
     min-height: auto;
     background-position: 68% center;

@@ -102,6 +102,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     <Link className="btn" href="/#setup">
                       설정 가이드
                     </Link>
+                    <Link className="btn" href="/updates">
+                      UPDATED
+                    </Link>
                     <Link className="btn" href="/privacy">
                       개인정보
                     </Link>

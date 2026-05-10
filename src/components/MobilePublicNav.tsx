@@ -49,6 +49,9 @@ export default function MobilePublicNav() {
         <Link href="/#setup" onClick={closeMenu}>
           설정 가이드
         </Link>
+        <Link href="/updates" onClick={closeMenu}>
+          UPDATED
+        </Link>
         <Link href="/privacy" onClick={closeMenu}>
           개인정보
         </Link>
