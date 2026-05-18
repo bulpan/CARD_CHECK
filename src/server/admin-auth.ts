@@ -34,6 +34,10 @@ function getAdminEmails(): string[] {
     .filter(Boolean);
 }
 
+export function getAdminEmailList(): string[] {
+  return getAdminEmails();
+}
+
 function getAdminSessionSecret(): string {
   return process.env.ADMIN_SESSION_SECRET || `admin:${getAdminEmails().join(",")}`;
 }

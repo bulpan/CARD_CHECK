@@ -85,6 +85,7 @@ export function SignupForm() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [inviteCode, setInviteCode] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [privacyConsent, setPrivacyConsent] = useState(false);
@@ -108,7 +109,7 @@ export function SignupForm() {
     const response = await fetch("/api/auth/signup", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email, name, password, privacy_consent: privacyConsent })
+      body: JSON.stringify({ email, name, password, invite_code: inviteCode, privacy_consent: privacyConsent })
     });
 
     if (!response.ok) {
@@ -145,6 +146,18 @@ export function SignupForm() {
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="선택 입력"
+        />
+      </label>
+      <label className="auth-input-label">
+        초대코드
+        <input
+          className="input"
+          type="text"
+          autoComplete="off"
+          value={inviteCode}
+          onChange={(event) => setInviteCode(event.target.value)}
+          placeholder="초대받은 코드가 있을 때만 가입할 수 있어요"
+          required
         />
       </label>
       <label className="auth-input-label">

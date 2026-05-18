@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import CardPanel from "@/components/CardPanel";
+import DeleteAccountButton from "@/components/DeleteAccountButton";
 import IntegrationPanel from "@/components/IntegrationPanel";
 import SignOutButton from "@/components/SignOutButton";
 import SupportPanel from "@/components/SupportPanel";
@@ -58,11 +59,12 @@ export default function AppTabs() {
                   <div>
                     <div className="integration-eyebrow">계정</div>
                     <h2>로그인 세션</h2>
-                    <p>현재 기기에서 씀씀이 계정 연결을 종료합니다.</p>
+                    <p>로그아웃 또는 회원 탈퇴를 진행할 수 있습니다. 회원 탈퇴 시 계정과 데이터가 함께 삭제됩니다.</p>
                   </div>
                 </div>
                 <div className="account-actions">
                   <SignOutButton />
+                  <DeleteAccountButton />
                 </div>
               </section>
             </div>

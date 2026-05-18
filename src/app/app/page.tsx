@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 import { getCurrentUser } from "@/server/auth";
+import { CURRENT_POLICY_VERSION, hasCurrentPolicyConsent } from "@/server/policy";
 
 import AppTabs from "@/components/AppTabs";
+import PolicyConsentGate from "@/components/PolicyConsentGate";
 
 export default async function AppPage() {
   const user = await getCurrentUser();
@@ -19,6 +21,10 @@ export default async function AppPage() {
         </section>
       </div>
     );
+  }
+
+  if (!hasCurrentPolicyConsent(user)) {
+    return <PolicyConsentGate email={user.email} policyVersion={CURRENT_POLICY_VERSION} />;
   }
 
   return (

@@ -15,6 +15,8 @@ export type CurrentUser = {
   email: string | null;
   name: string | null;
   emailVerifiedAt: Date | null;
+  policyAcceptedAt: Date | null;
+  policyAcceptedVersion: string | null;
 };
 
 function createRawSessionToken(): string {
@@ -78,6 +80,8 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
           email: true,
           name: true,
           emailVerifiedAt: true,
+          policyAcceptedAt: true,
+          policyAcceptedVersion: true,
           deletedAt: true
         }
       }
@@ -97,6 +101,8 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     id: session.user.id,
     email: session.user.email,
     name: session.user.name,
-    emailVerifiedAt: session.user.emailVerifiedAt
+    emailVerifiedAt: session.user.emailVerifiedAt,
+    policyAcceptedAt: session.user.policyAcceptedAt,
+    policyAcceptedVersion: session.user.policyAcceptedVersion
   };
 }

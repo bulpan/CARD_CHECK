@@ -128,11 +128,11 @@ Cloudflare Tunnel 또는 reverse proxy는 `card_service_web:3020`으로 연결�
 
 운영 배포 전환 절차는 `docs/DEPLOYMENT_WORKFLOW.md`를 참고합니다.
 
-## Signup Test Mode
+## Signup Gate
 
-현재 테스트 기간에는 회원가입 직후 `emailVerifiedAt`을 저장하고 세션 쿠키를 발급해 바로 `/app`으로 이동합니다.
-운영 전에는 이메일 인증 링크 발송 흐름을 다시 활성화해야 합니다.
-회원가입 시에는 개인정보 최소 수집 안내(금액/시간/항목 중심 저장)에 대한 동의 체크가 필요합니다.
+현재 공개 가입은 닫혀 있고, `SIGNUP_INVITE_CODE`를 아는 사용자만 가입할 수 있습니다.
+`ALLOW_PUBLIC_SIGNUP=true`를 설정하면 공개 가입을 다시 열 수 있지만, 개인정보/약관 검토 전에는 권장하지 않습니다.
+회원가입 시에는 개인정보 최소 수집 안내와 개정 약관/개인정보처리방침 동의가 필요합니다.
 
 ## Email
 

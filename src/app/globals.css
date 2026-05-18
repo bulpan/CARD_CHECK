@@ -827,6 +827,61 @@ main {
   border: 1px solid rgba(226, 85, 99, 0.22);
 }
 
+.landing-beta-note,
+.policy-summary-list div {
+  border: 1px solid rgba(31, 111, 92, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #2a3b54;
+  font-size: 13px;
+  line-height: 1.65;
+  font-weight: 800;
+}
+
+.landing-beta-note {
+  max-width: 640px;
+  margin-top: 16px;
+  padding: 13px 15px;
+}
+
+.policy-consent-page {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
+
+.policy-consent-card {
+  gap: 16px;
+}
+
+.policy-summary-list {
+  display: grid;
+  gap: 10px;
+}
+
+.policy-summary-list div {
+  display: grid;
+  gap: 5px;
+  padding: 13px 15px;
+}
+
+.policy-summary-list strong {
+  color: #1f6f5c;
+  font-size: 13px;
+  font-weight: 950;
+}
+
+.policy-consent-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  color: #69788a;
+  font-size: 12px;
+  font-weight: 850;
+}
+
 .auth-link-row {
   display: flex;
   justify-content: space-between;
@@ -1230,6 +1285,17 @@ body:has(.app-dashboard) .topbar {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.delete-account-block {
+  display: grid;
+  gap: 4px;
+}
+
+.delete-account-block .error-text {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .support-form,
@@ -3561,6 +3627,14 @@ body.modal-open {
   margin-top: 18px;
 }
 
+.legal-content h2 {
+  margin: 16px 0 0;
+  color: #172033;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.2;
+  font-weight: 950;
+}
+
 .shortcut-guide-page {
   display: grid;
   gap: 22px;
@@ -4029,6 +4103,59 @@ body:has(.admin-page) main {
 .admin-risk-list span {
   display: block;
   margin-top: 8px;
+}
+
+.admin-cleanup-panel .admin-panel-head p:last-child {
+  max-width: 860px;
+  margin: 8px 0 0;
+  color: #4b5c72;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 750;
+}
+
+.admin-cleanup-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.admin-cleanup-list {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-cleanup-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(23, 32, 51, 0.10);
+  border-radius: 8px;
+  background: #f7fbf8;
+  padding: 11px 12px;
+}
+
+.admin-cleanup-list strong {
+  min-width: 0;
+  color: #172033;
+  font-size: 13px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.admin-cleanup-list span {
+  flex: 0 0 auto;
+  color: #69788a;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.admin-cleanup-action {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
 }
 
 .admin-daily-chart {
@@ -6935,6 +7062,8 @@ body:has(.landing) .mobile-public-nav-layer a.primary::after {
 :root[data-theme="dark"] .auth-copy,
 :root[data-theme="dark"] .auth-card,
 :root[data-theme="dark"] .auth-points div,
+:root[data-theme="dark"] .landing-beta-note,
+:root[data-theme="dark"] .policy-summary-list div,
 :root[data-theme="dark"] .landing-visual-card,
 :root[data-theme="dark"] .landing-real-shot,
 :root[data-theme="dark"] .landing-budget-strip div,
@@ -6969,6 +7098,8 @@ body:has(.landing) .mobile-public-nav-layer a.primary::after {
 :root[data-theme="dark"] .integration-card,
 :root[data-theme="dark"] .app-contact-panel,
 :root[data-theme="dark"] .auth-points div,
+:root[data-theme="dark"] .landing-beta-note,
+:root[data-theme="dark"] .policy-summary-list div,
 :root[data-theme="dark"] .landing-alert-chip,
 :root[data-theme="dark"] .landing-visual-summary div,
 :root[data-theme="dark"] .landing-real-shot,
@@ -7002,6 +7133,25 @@ body:has(.landing) .mobile-public-nav-layer a.primary::after {
 
 :root[data-theme="dark"] .auth-consent-row a {
   color: #9fc4ff;
+}
+
+:root[data-theme="dark"] .policy-summary-list strong,
+:root[data-theme="dark"] .legal-content h2 {
+  color: #b0f5e2;
+}
+
+:root[data-theme="dark"] .admin-cleanup-list div {
+  background: rgba(20, 32, 26, 0.98);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .admin-cleanup-list strong {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .admin-cleanup-list span,
+:root[data-theme="dark"] .admin-cleanup-panel .admin-panel-head p:last-child {
+  color: var(--text-soft);
 }
 
 :root[data-theme="dark"] .landing-hero-points span {
@@ -7113,6 +7263,14 @@ body:has(.landing) .mobile-public-nav-layer a.primary::after {
 
   .shortcut-prepare-grid {
     grid-template-columns: 1fr;
+  }
+
+  .admin-cleanup-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-cleanup-action {
+    justify-items: stretch;
   }
 }
 

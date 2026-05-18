@@ -23,22 +23,22 @@ export default async function SignupPage() {
   return (
     <div className="auth-page">
       <section className="auth-copy">
-        <div className="landing-eyebrow">이메일 가입</div>
-        <h1>생활 예산을 지키는 계정을 만들어볼까요?</h1>
+        <div className="landing-eyebrow">초대 기반 가입</div>
+        <h1>초대받은 사용자만 씀씀이를 시작할 수 있어요.</h1>
         <p>
-          항목별 예산, 카드 실적, 승인 문자 자동 반영을 내 계정 기준으로 분리해 관리합니다. 현재는 테스트
-          기간이라 이메일 인증을 잠시 건너뛰고 바로 시작할 수 있습니다.
+          씀씀이는 개인 운영 베타로 전환되어 공개 가입을 받지 않습니다. 초대코드가 있는 경우에만 항목별 예산,
+          카드 실적, 승인 문자 자동 반영을 계정별로 분리해 관리할 수 있습니다.
         </p>
         <div className="auth-points">
           <div>개인별 전송 키 자동 분리</div>
           <div>문자 원문 대신 최소 정보 저장</div>
-          <div>테스트 기간 이메일 인증 생략</div>
+          <div>개정 약관과 개인정보처리방침 동의 필수</div>
         </div>
       </section>
 
       <section className="auth-card">
         <h2>가입하기</h2>
-        <p>비밀번호는 8자 이상, 영문·숫자·특수문자 중 2종 이상 조합을 권장합니다.</p>
+        <p>초대코드가 없으면 가입할 수 없습니다. 비밀번호는 8자 이상, 영문·숫자·특수문자 중 2종 이상 조합을 권장합니다.</p>
         <SignupForm />
         <Link className="btn" href="/">
           처음으로

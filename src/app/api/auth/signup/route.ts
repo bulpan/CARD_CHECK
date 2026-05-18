@@ -4,6 +4,7 @@ import { createSession, setSessionCookie } from "@/server/auth";
 import { isValidEmail, normalizeEmail } from "@/server/email-auth";
 import { prisma } from "@/server/db";
 import { hashPassword, validatePassword } from "@/server/password";
+import { canSignupWithInviteCode, CURRENT_POLICY_VERSION } from "@/server/policy";
 import { checkRateLimit } from "@/server/rate-limit";
 
 function getClientKey(request: Request, email: string): string {
@@ -19,7 +20,15 @@ export async function POST(request: Request) {
   const email = normalizeEmail(typeof body?.email === "string" ? body.email : "");
   const password = typeof body?.password === "string" ? body.password : "";
   const name = typeof body?.name === "string" ? body.name.trim() : "";
+  const inviteCode = typeof body?.invite_code === "string" ? body.invite_code : "";
   const privacyConsent = body?.privacy_consent === true;
+
+  if (!canSignupWithInviteCode(inviteCode)) {
+    return NextResponse.json(
+      { error: "현재 씀씀이는 개인 운영 베타로 전환되어 초대받은 사용자만 가입할 수 있어요." },
+      { status: 403 }
+    );
+  }
 
   if (!isValidEmail(email)) {
     return NextResponse.json({ error: "올바른 이메일을 입력해 주세요." }, { status: 400 });
@@ -53,6 +62,8 @@ export async function POST(request: Request) {
         where: { id: existing.id },
         data: {
           emailVerifiedAt: now,
+          policyAcceptedAt: now,
+          policyAcceptedVersion: CURRENT_POLICY_VERSION,
           passwordHash,
           name: name || existing.name
         }
@@ -61,6 +72,8 @@ export async function POST(request: Request) {
         data: {
           email,
           emailVerifiedAt: now,
+          policyAcceptedAt: now,
+          policyAcceptedVersion: CURRENT_POLICY_VERSION,
           name: name || email.split("@")[0],
           passwordHash
         }

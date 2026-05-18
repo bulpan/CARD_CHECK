@@ -10,7 +10,7 @@ export default async function HomePage() {
   if (user) redirect("/app");
 
   const ctaHref = user ? "/app" : "/signup";
-  const ctaLabel = user ? "내 예산 보러가기" : "무료로 시작하기";
+  const ctaLabel = user ? "내 예산 보러가기" : "초대코드로 시작하기";
 
   return (
     <div className="landing">
@@ -18,7 +18,7 @@ export default async function HomePage() {
         <div className="landing-hero-shade" />
         <div className="landing-hero-inner">
           <div className="landing-hero-copy">
-            <div className="landing-eyebrow">생활 예산 컨트롤러</div>
+            <div className="landing-eyebrow">개인 운영 베타 · 생활 예산 컨트롤러</div>
             <div className="landing-title-row">
               <h1 className="landing-title">
                 정한 예산 안에서,
@@ -31,6 +31,10 @@ export default async function HomePage() {
               씀씀이는 가계부를 예쁘게 꾸미는 서비스보다, 내가 정한 한도를 넘기지 않게 돕는 생활 예산 도구에
               가깝습니다. 카드 승인 문자가 들어오면 항목별 사용액과 남은 예산을 바로 계산합니다.
             </p>
+            <div className="landing-beta-note">
+              현재는 적극 공개 서비스가 아니라 초대받은 사용자만 이용하는 개인 운영 베타입니다. 카드사·금융기관
+              공식 서비스가 아니며, 이용 전 약관과 개인정보처리방침을 확인해 주세요.
+            </div>
             <div className="landing-hero-points" aria-label="씀씀이 핵심 기능">
               <span>항목별 한도 직접 설정</span>
               <span>승인 즉시 잔여 예산 반영</span>
@@ -219,7 +223,7 @@ export default async function HomePage() {
           </details>
           <details>
             <summary>무료로 쓸 수 있나요?</summary>
-            <p>초기 서비스는 무료 제공을 전제로 하며, 운영 비용을 위해 광고가 표시될 수 있습니다.</p>
+            <p>현재는 무료 개인 베타로 운영하며, 초대받은 사용자만 가입할 수 있습니다.</p>
           </details>
           <details>
             <summary>문자 알림 비용이 따로 있나요?</summary>

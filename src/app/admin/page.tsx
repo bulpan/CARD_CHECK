@@ -1,9 +1,11 @@
 import { redirect } from "next/navigation";
 
 import AdminInquiryReplyForm from "@/components/AdminInquiryReplyForm";
+import AdminDormantCleanupButton from "@/components/AdminDormantCleanupButton";
 import AdminLogoutButton from "@/components/AdminLogoutButton";
 import { getCurrentAdmin } from "@/server/admin-auth";
 import { prisma } from "@/server/db";
+import { getDormantSignupUserWhere } from "@/server/user-cleanup";
 
 export const dynamic = "force-dynamic";
 
@@ -176,7 +178,9 @@ export default async function AdminPage() {
     totalCards,
     totalTokens,
     supportInquiries,
-    openInquiryCount
+    openInquiryCount,
+    dormantSignupUsers,
+    dormantSignupCount
   ] = await Promise.all([
       prisma.user.findMany({
         where: {
@@ -287,6 +291,20 @@ export default async function AdminPage() {
       }),
       prisma.supportInquiry.count({
         where: { status: "OPEN", user: { NOT: excludedAccountWhere } }
+      }),
+      prisma.user.findMany({
+        where: getDormantSignupUserWhere(),
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          email: true,
+          name: true,
+          createdAt: true
+        },
+        take: 20
+      }),
+      prisma.user.count({
+        where: getDormantSignupUserWhere()
       })
     ]);
 
@@ -492,8 +510,38 @@ export default async function AdminPage() {
               <strong>{formatNumber(authenticatedViews7d)}</strong>
               <span>최근 7일 로그인 사용자 페이지뷰</span>
             </div>
+            <div>
+              <strong>{formatNumber(dormantSignupCount)}</strong>
+              <span>삭제 가능한 가입만 한 계정</span>
+            </div>
           </div>
         </article>
+      </section>
+
+      <section className="admin-panel admin-cleanup-panel">
+        <div className="admin-panel-head">
+          <p className="admin-kicker">개인 베타 전환</p>
+          <h2>가입만 한 계정 정리</h2>
+          <p>
+            먼저 개인 베타 전환 안내 메일을 보낸 뒤, 유예 기간 후 예산 항목, 거래 내역, 카드 실적, 문의가 없는
+            계정만 삭제하세요. 운영자와 테스트 제외 계정은 통계와 동일하게 제외했습니다.
+          </p>
+        </div>
+        <div className="admin-cleanup-layout">
+          <div className="admin-cleanup-list">
+            {dormantSignupUsers.length === 0 ? (
+              <p className="admin-empty">정리할 미사용 가입 계정이 없습니다.</p>
+            ) : (
+              dormantSignupUsers.map((user) => (
+                <div key={user.id}>
+                  <strong>{user.email ?? user.name ?? "이름 없음"}</strong>
+                  <span>{formatDateTime(user.createdAt)}</span>
+                </div>
+              ))
+            )}
+          </div>
+          <AdminDormantCleanupButton count={dormantSignupCount} />
+        </div>
       </section>
 
       <section className="admin-panel">
